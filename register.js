@@ -1,44 +1,11 @@
 const registerForm = document.getElementById("registerForm");
+const successMessage = document.getElementById("successMessage");
 
-const successMessage =
-    document.getElementById("successMessage");
-
-
-/* =========================
-   SHOW / HIDE PASSWORD
-========================= */
-
-function togglePassword(inputId, button) {
-
-    const input = document.getElementById(inputId);
-
-    if (input.type === "password") {
-
-        input.type = "text";
-
-        button.textContent = "🙈";
-
-    } else {
-
-        input.type = "password";
-
-        button.textContent = "👁";
-
-    }
-}
-
-
-/* =========================
-   REGISTER FORM
-========================= */
-
-registerForm.addEventListener("submit", function(event) {
+registerForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-
     // GET VALUES
-
     const fullName =
         document.getElementById("fullName").value.trim();
 
@@ -48,15 +15,8 @@ registerForm.addEventListener("submit", function(event) {
     const email =
         document.getElementById("email").value.trim();
 
-    const password =
-        document.getElementById("password").value;
-
-    const confirmPassword =
-        document.getElementById("confirmPassword").value;
-
 
     // ERROR ELEMENTS
-
     const nameError =
         document.getElementById("nameError");
 
@@ -66,20 +26,11 @@ registerForm.addEventListener("submit", function(event) {
     const emailError =
         document.getElementById("emailError");
 
-    const passwordError =
-        document.getElementById("passwordError");
-
-    const confirmError =
-        document.getElementById("confirmError");
-
 
     // CLEAR OLD ERRORS
-
     nameError.textContent = "";
     usernameError.textContent = "";
     emailError.textContent = "";
-    passwordError.textContent = "";
-    confirmError.textContent = "";
 
     successMessage.style.display = "none";
 
@@ -88,7 +39,6 @@ registerForm.addEventListener("submit", function(event) {
 
 
     // NAME VALIDATION
-
     if (fullName.length < 3) {
 
         nameError.textContent =
@@ -99,7 +49,6 @@ registerForm.addEventListener("submit", function(event) {
 
 
     // USERNAME VALIDATION
-
     if (username.length < 3) {
 
         usernameError.textContent =
@@ -110,7 +59,6 @@ registerForm.addEventListener("submit", function(event) {
 
 
     // EMAIL VALIDATION
-
     const emailPattern =
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -123,39 +71,61 @@ registerForm.addEventListener("submit", function(event) {
     }
 
 
-    // PASSWORD VALIDATION
-
-    if (password.length < 8) {
-
-        passwordError.textContent =
-            "Password must contain at least 8 characters.";
-
-        valid = false;
+    // STOP IF INVALID
+    if (!valid) {
+        return;
     }
 
 
-    // CONFIRM PASSWORD
+    // SEND TO FORMSPREE
+    try {
 
-    if (password !== confirmPassword) {
+        const response = await fetch(
+            registerForm.action,
+            {
+                method: "POST",
+                body: new FormData(registerForm),
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
 
-        confirmError.textContent =
-            "Passwords do not match.";
 
-        valid = false;
+        // SUCCESS
+        if (response.ok) {
+
+            successMessage.style.display = "block";
+
+            successMessage.textContent =
+                "🎉 Registration submitted successfully! Welcome to Mk.Tech, "
+                + fullName + "!";
+
+            registerForm.reset();
+
+        }
+
+
+        // ERROR FROM FORMSPREE
+        else {
+
+            successMessage.style.display = "block";
+
+            successMessage.textContent =
+                "❌ Something went wrong. Please try again.";
+
+        }
+
     }
 
 
-    // SUCCESS
-
-    if (valid) {
+    // INTERNET/CONNECTION ERROR
+    catch (error) {
 
         successMessage.style.display = "block";
 
         successMessage.textContent =
-            "🎉 Account created successfully! Welcome to Mk.Tech, "
-            + fullName + "!";
-
-        registerForm.reset();
+            "❌ Unable to submit the registration. Please check your internet connection.";
 
     }
 
