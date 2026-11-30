@@ -1,100 +1,132 @@
-// MOBILE MENU
+const registerForm = document.getElementById("registerForm");
+const successMessage = document.getElementById("successMessage");
 
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+registerForm.addEventListener("submit", async function (event) {
 
-menuBtn.addEventListener("click", function () {
-    navLinks.classList.toggle("show");
-});
+    event.preventDefault();
 
+    // GET VALUES
+    const fullName =
+        document.getElementById("fullName").value.trim();
 
-// CLOSE MOBILE MENU AFTER CLICKING A LINK
+    const username =
+        document.getElementById("username").value.trim();
 
-const links = document.querySelectorAll("#navLinks a");
-
-links.forEach(function (link) {
-
-    link.addEventListener("click", function () {
-        navLinks.classList.remove("show");
-    });
-
-});
+    const email =
+        document.getElementById("email").value.trim();
 
 
-// COURSE BUTTON
+    // ERROR ELEMENTS
+    const nameError =
+        document.getElementById("nameError");
 
-function startCourse(language) {
+    const usernameError =
+        document.getElementById("usernameError");
 
-    alert(
-        "Welcome to Mk.Tech!\n\n" +
-        "You selected the " + language + " course.\n\n" +
-        "Your lessons will start soon!"
-    );
-
-}
+    const emailError =
+        document.getElementById("emailError");
 
 
-// SIGN UP BUTTON
+    // CLEAR OLD ERRORS
+    nameError.textContent = "";
+    usernameError.textContent = "";
+    emailError.textContent = "";
 
-const signup = document.querySelector(".signup");
-
-signup.addEventListener("click", function () {
-
-    alert(
-        "Welcome to Mk.Tech!\n\n" +
-        "Sign-up functionality can be connected to a database later."
-    );
-
-});
+    successMessage.style.display = "none";
 
 
-// SCROLL ANIMATION
+    let valid = true;
 
-const cards = document.querySelectorAll(".language-card");
 
-const observer = new IntersectionObserver(
-    function (entries) {
+    // NAME VALIDATION
+    if (fullName.length < 3) {
 
-        entries.forEach(function (entry) {
+        nameError.textContent =
+            "Please enter your full name.";
 
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = "1";
-                entry.target.style.transform = "translateY(0)";
-            }
-
-        });
-
-    },
-    {
-        threshold: 0.2
+        valid = false;
     }
-);
 
 
-cards.forEach(function (card) {
+    // USERNAME VALIDATION
+    if (username.length < 3) {
 
-    card.style.opacity = "0";
-    card.style.transform = "translateY(30px)";
-    card.style.transition = "0.6s";
+        usernameError.textContent =
+            "Username must contain at least 3 characters.";
 
-    observer.observe(card);
+        valid = false;
+    }
+
+
+    // EMAIL VALIDATION
+    const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+
+        emailError.textContent =
+            "Please enter a valid email address.";
+
+        valid = false;
+    }
+
+
+    // STOP IF INVALID
+    if (!valid) {
+        return;
+    }
+
+
+    // SEND TO FORMSPREE
+    try {
+
+        const response = await fetch(
+            registerForm.action,
+            {
+                method: "POST",
+                body: new FormData(registerForm),
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+
+        // SUCCESS
+        if (response.ok) {
+
+            successMessage.style.display = "block";
+
+            successMessage.textContent =
+                "🎉 Registration submitted successfully! Welcome to Mk.Tech, "
+                + fullName + "!";
+
+            registerForm.reset();
+
+        }
+
+
+        // ERROR FROM FORMSPREE
+        else {
+
+            successMessage.style.display = "block";
+
+            successMessage.textContent =
+                "❌ Something went wrong. Please try again.";
+
+        }
+
+    }
+
+
+    // INTERNET/CONNECTION ERROR
+    catch (error) {
+
+        successMessage.style.display = "block";
+
+        successMessage.textContent =
+            "❌ Unable to submit the registration. Please check your internet connection.";
+
+    }
 
 });
-
-/* =========================
- CONTACT FORM
-========================= */
-const contactForm =
- document.getElementById("contactForm");
-const contactSuccess =
- document.getElementById("contactSuccess");
-if (contactForm) {
- contactForm.addEventListener("submit", function(event) {
- event.preventDefault();
- contactSuccess.style.display = "block";
- contactForm.reset();
- setTimeout(function() {
- contactSuccess.style.display = "none";
- }, 5000);
- });
-}
