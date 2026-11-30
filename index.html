@@ -1,442 +1,464 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>MkTech | Learn Programming</title>
-
-    <link rel="stylesheet" href="style.css">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="description" content="Mk.Tech helps beginners learn programming, technology and digital
+skills.">
+ <title>Mk.Tech | Learn Digital Skills That Open Doors</title>
+ <link rel="stylesheet" href="style.css">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;
+700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+ <!-- NAVIGATION BAR -->
+ <header class="header">
+ <nav class="navbar container">
+ <a href="index.html" class="logo">
+ <span class="logo-icon">&lt;/&gt;</span>
+ Mk.Tech
+ </a>
+ <button class="menu-toggle" id="menuToggle"
+ aria-label="Open navigation menu"
+ aria-expanded="false">
+
+ </button>
+ <ul class="nav-links" id="navLinks">
+ <li><a href="#home">Home</a></li>
+ <li><a href="#about">About</a></li>
+ <li><a href="#courses">Courses</a></li>
+ <li><a href="#contact">Contact</a></li>
+ <li>
+ <a href="register.html" class="nav-button">
+ Register Now
+ </a>
+ </li>
+ </ul>
+ </nav>
+ </header>
+ <!-- HERO SECTION -->
+ <main>
+ <section class="hero" id="home">
+ <div class="container hero-content">
+ <div class="hero-text">
+ <span class="hero-tag">
+ YOUR FUTURE STARTS WITH TECHNOLOGY
+ </span>
+ <h1>
+ Learn Digital Skills.
+ <span>Build Your Future.</span>
+ </h1>
+ <p>
+ Welcome to Mk.Tech, where beginners become
+ confident digital creators. Learn programming,
+ artificial intelligence and other valuable
+ technology skills.
 
-    <!-- NAVIGATION -->
-    <header>
-        <div class="logo">
-            <span>&lt;/&gt;</span> Mk<span>Tech</span>
-        </div>
-
-        <nav id="navLinks">
-            <a href="#home" class="active">Home</a>
-            <a href="#courses">Courses</a>
-            <a href="#languages">Languages</a>
-            <a href="#tutorials">Tutorials</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-        <a href="register.html" class="signup">
-            Sign Up
-        </a>
-
-        <button class="menu-btn" id="menuBtn">☰</button>
-    </header>
-
-
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-
-        <div class="hero-text">
-
-            <p class="small-title">WELCOME TO MK.TECH</p>
-
-            <h1>
-                Learn Programming.<br>
-                Build The <span>Future.</span>
-            </h1>
-
-            <p class="description">
-                Learn different programming languages step by step
-                with practical examples and real projects.
-            </p>
-
-            <div class="buttons">
-                <a href="#languages" class="primary-btn">
-                    Start Learning
-                </a>
-
-                <a href="#courses" class="secondary-btn">
-                    Explore Courses
-                </a>
-            </div>
-
-            <div class="stats">
-
-                <div>
-                    <strong>10+</strong>
-                    <p>Languages</p>
-                </div>
-
-                <div>
-                    <strong>200+</strong>
-                    <p>Courses</p>
-                </div>
-
-                <div>
-                    <strong>10K+</strong>
-                    <p>Learners</p>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- CODE WINDOW -->
-        <div class="code-window">
-
-            <div class="window-top">
-                <span class="red"></span>
-                <span class="yellow"></span>
-                <span class="green"></span>
-            </div>
-
-            <pre><Mk><span class="comment">// Start your programming journey</span>
-
-<span class="purple">function</span> <span class="blue">Tech</span>() {
-
-    <span class="purple">const</span> passion = <span class="orange">true</span>;
-    <span class="purple">const</span> dedication = <span class="orange">true</span>;
-
-    <span class="purple">if</span> (passion & dedication) {
-        <span class="purple">return</span> <span>"Master Programmer"</span>;
-    }
-
-    <span class="purple">return</span> <span>"Keep Learning"</span>;
-}
-
-console.log(learn());</code></pre>
-
-        </div>
-
-    </section>
-
-
-    <!-- LANGUAGES -->
-    <section class="languages" id="languages">
-
-        <h2>Popular Languages</h2>
-
-        <p class="section-text">
-            Choose a language and start learning today.
-        </p>
-
-        <div class="language-grid">
-
-            <div class="language-card">
-                <div class="icon html">5</div>
-                <h3>HTML</h3>
-                <p>Learn how to build the structure of websites.</p>
-                <button onclick="startCourse('HTML')">
-                    Learn Now
-                </button>
-            </div>
-
-
-            <div class="language-card">
-                <div class="icon css">3</div>
-                <h3>CSS</h3>
-                <p>Learn how to style beautiful websites.</p>
-                <button onclick="startCourse('CSS')">
-                    Learn Now
-                </button>
-            </div>
-
-
-            <div class="language-card">
-                <div class="icon js">JS</div>
-                <h3>JavaScript</h3>
-                <p>Make your websites interactive.</p>
-                <button onclick="startCourse('JavaScript')">
-                    Learn Now
-                </button>
-            </div>
-
-
-            <div class="language-card">
-                <div class="icon python">🐍</div>
-                <h3>Python</h3>
-                <p>A powerful language for many applications.</p>
-                <button onclick="startCourse('Python')">
-                    Learn Now
-                </button>
-            </div>
-
-
-            <div class="language-card">
-                <div class="icon java">☕</div>
-                <h3>Java</h3>
-                <p>Build powerful applications.</p>
-                <button onclick="startCourse('Java')">
-                    Learn Now
-                </button>
-            </div>
-
-
-            <div class="language-card">
-                <div class="icon cpp">C++</div>
-                <h3>C++</h3>
-                <p>Learn powerful system programming.</p>
-                <button onclick="startCourse('C++')">
-                    Learn Now
-                </button>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- COURSES -->
-    <section class="courses" id="courses">
-
-        <h2>Learn By Doing</h2>
-
-        <p class="section-text">
-            Practice real code while learning.
-        </p>
-
-        <div class="course-container">
-
-            <div class="editor">
-
-                <div class="editor-title">
-                    <span>index.html</span>
-                </div>
-
-                <pre>
-<span>&lt;!DOCTYPE html&gt;</span>
-<span>&lt;html&gt;</span>
-
-<span>&lt;head&gt;</span>
-    <span>&lt;title&gt;</span>My Website<span>&lt;/title&gt;</span>
-<span>&lt;/head&gt;</span>
-
-<span>&lt;body&gt;</span>
-
-    <span>&lt;h1&gt;</span>Hello World!<span>&lt;/h1&gt;</span>
-
-<span>&lt;/body&gt;</span>
-
-<span>&lt;/html&gt;</span>
-                </pre>
-
-            </div>
-
-
-            <div class="editor">
-
-                <div class="editor-title">
-                    <span>style.css</span>
-                </div>
-
-                <pre>
-<span>body {</span>
-    <span>margin: 0;</span>
-    <span>font-family: Arial;</span>
-    <span>background: #071226;</span>
-    <span>color: white;</span>
-<span>}</span>
-
-<span>h1 {</span>
-    <span>color: #7357ff;</span>
-<span>}</span>
-                </pre>
-
-            </div>
-
-
-            <div class="editor">
-
-                <div class="editor-title">
-                    <span>script.js</span>
-                </div>
-
-                <pre>
-<span>const button =</span>
-<span>document.querySelector("button");</span>
-
-<span>button.addEventListener("click", () => {</span>
-
-    <span>alert("Welcome to Mktech!");</span>
-
-<span>});</span>
-                </pre>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ABOUT -->
-    <section class="about" id="about">
-
-        <h2>Why Learn With Us?</h2>
-
-        <div class="features">
-
-            <div>
-                <h3>📚 Easy Lessons</h3>
-                <p>
-                    Beginner-friendly lessons that are easy to understand.
-                </p>
-            </div>
-
-            <div>
-                <h3>💻 Practical Projects</h3>
-                <p>
-                    Build real projects while learning programming.
-                </p>
-            </div>
-
-            <div>
-                <h3>🚀 Learn At Your Speed</h3>
-                <p>
-                    Learn whenever you want and progress at your own pace.
-                </p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
- <div class="contact-heading">
- <p class="small-title">
- GET IN TOUCH
  </p>
+ <div class="hero-buttons">
+ <a href="register.html" class="primary-button">
+ Get Started →
+ </a>
+ <a href="#courses" class="secondary-button">
+ Explore Courses
+ </a>
+ </div>
+ <div class="hero-stats">
+ <div>
+ <h3>6+</h3>
+ <p>Learning Areas</p>
+ </div>
+ <div>
+ <h3>100%</h3>
+ <p>Beginner Friendly</p>
+ </div>
+ <div>
+ <h3>∞</h3>
+ <p>Possibilities</p>
+ </div>
+ </div>
+ </div>
+ <!-- HERO CODE CARD -->
+ <div class="hero-visual">
+ <div class="code-card">
+ <div class="code-header">
+ <div class="code-dots">
+ <span></span>
+ <span></span>
+ <span></span>
+ </div>
+ <p>your-future.js</p>
+ </div>
+ <div class="code-content">
+ <p>
+ <span class="code-purple">const</span>
+ future =
+ <span class="code-green">"Success"</span>;
+ </p>
+ <br>
+ <p>
+ <span class="code-purple">function</span>
+ <span class="code-yellow">learn</span>() {
+ </p>
+ <p class="indent">
+ skills.<span class="code-blue">grow</span>();
+ </p>
+ <p class="indent">
+ knowledge.<span class="code-blue">increase</span>();
+ </p>
+ <p class="indent">
+ opportunities.<span class="code-blue">open</span>();
+ </p>
+ <p>}</p>
+ <br>
+ <p>
+ <span class="code-purple">learn</span>();
+ </p>
+ <p class="code-comment">
+ // Your journey starts here!
+ </p>
+ </div>
+
+ </div>
+ <div class="floating-card floating-one">
+ <span></span>
+ <div>
+ <strong>Start Coding</strong>
+ <small>Build something amazing</small>
+ </div>
+ </div>
+ <div class="floating-card floating-two">
+ <span></span>
+ <div>
+ <strong>Think Bigger</strong>
+ <small>Create your future</small>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+ <!-- ABOUT SECTION -->
+ <section class="about section-padding" id="about">
+ <div class="container about-grid">
+ <div class="about-visual">
+ <div class="about-icon">
+ <span>&lt;/&gt;</span>
+ </div>
+ <div class="about-small-card">
+ <h3>Mk.Tech</h3>
+ <p>Learn. Create. Innovate.</p>
+ </div>
+ </div>
+ <div class="about-text">
+ <span class="section-label">ABOUT US</span>
  <h2>
- Have A Question?
- <span>Contact Us.</span>
+ Making Technology
+ <span>Easy for Everyone.</span>
  </h2>
  <p>
- Need help with a lesson, course, or programming problem?
- Send us a message and we'll be happy to help.
+ Mk.Tech is a technology learning platform
+ created to help people develop useful digital
+ skills and understand the world of technology.
+ </p>
+ <p>
+ Whether you are completely new to programming
+ or interested in exploring artificial intelligence,
+ Mk.Tech provides a starting point for your
+ learning journey.
+ </p>
+ <a href="register.html" class="primary-button">
+ Join Mk.Tech →
+ </a>
+ </div>
+ </div>
+ </section>
+ <!-- COURSES SECTION -->
+ <section class="courses section-padding" id="courses">
+ <div class="container">
+ <div class="section-heading">
+ <span class="section-label">OUR COURSES</span>
+ <h2>
+ Explore What You Can
+ <span>Learn With Us</span>
+ </h2>
+ <p>
+ Discover technology skills that can help you
+
+ create, innovate and solve real-world problems.
  </p>
  </div>
- <div class="contact-container">
- <!-- CONTACT INFORMATION -->
+ <div class="course-grid">
+ <!-- HTML -->
+ <div class="course-card">
+ <div class="course-icon html-icon">5</div>
+ <h3>HTML</h3>
+ <p>
+ Learn how to structure websites and build
+ the foundation of web development.
+ </p>
+ <a href="register.html" class="course-link">
+ Register Now →
+ </a>
+ </div>
+ <!-- CSS -->
+ <div class="course-card">
+ <div class="course-icon css-icon">3</div>
+ <h3>CSS</h3>
+ <p>
+ Learn how to style websites with colours,
+ layouts, animations and responsive designs.
+ </p>
+ <a href="register.html" class="course-link">
+ Register Now →
+ </a>
+ </div>
+ <!-- JAVA -->
+ <div class="course-card">
+ <div class="course-icon java-icon">☕</div>
+ <h3>Java</h3>
+ <p>
+ Understand programming concepts and learn
+ how to develop applications using Java.
+ </p>
+ <a href="register.html" class="course-link">
+ Register Now →
+ </a>
+ </div>
+ <!-- PYTHON -->
+ <div class="course-card">
+ <div class="course-icon python-icon"></div>
+ <h3>Python</h3>
+ <p>
+ Discover Python programming, automation,
+ problem-solving and software development.
+ </p>
+ <a href="register.html" class="course-link">
+ Register Now →
+ </a>
+ </div>
+ <!-- AI TOOLS -->
+ <div class="course-card">
+ <div class="course-icon ai-icon"></div>
+ <h3>AI Tools</h3>
+ <p>
+ Explore artificial intelligence tools and
+ understand how they can improve productivity.
+ </p>
+ <a href="register.html" class="course-link">
+
+ Register Now →
+ </a>
+ </div>
+ <!-- CLOUD COMPUTING -->
+ <div class="course-card">
+ <div class="course-icon cloud-icon">☁</div>
+ <h3>Cloud Computing</h3>
+ <p>
+ Learn the fundamentals of cloud technology,
+ online storage and cloud-based services.
+ </p>
+ <a href="register.html" class="course-link">
+ Register Now →
+ </a>
+ </div>
+ </div>
+ </div>
+ </section>
+ <!-- WHY CHOOSE US -->
+ <section class="why-us section-padding">
+ <div class="container">
+ <div class="section-heading">
+ <span class="section-label">WHY MK.TECH?</span>
+ <h2>
+ Why Learn With <span>Us?</span>
+ </h2>
+ <p>
+ We want to make your technology learning
+ experience simple and enjoyable.
+ </p>
+ </div>
+ <div class="benefits-grid">
+ <div class="benefit-card">
+ <span class="benefit-icon"></span>
+ <h3>Beginner Friendly</h3>
+ <p>
+ Start learning even if you have never
+ written a line of code before.
+ </p>
+ </div>
+ <div class="benefit-card">
+ <span class="benefit-icon"></span>
+ <h3>Practical Learning</h3>
+ <p>
+ Understand technology through examples,
+ exercises and projects.
+ </p>
+ </div>
+ <div class="benefit-card">
+ <span class="benefit-icon"></span>
+ <h3>Build Your Future</h3>
+ <p>
+ Develop useful skills and discover
+ opportunities in the digital world.
+ </p>
+ </div>
+ <div class="benefit-card">
+ <span class="benefit-icon"></span>
+ <h3>Learn Anywhere</h3>
+
+ <p>
+ Access your learning journey from
+ compatible phones and computers.
+ </p>
+ </div>
+ </div>
+ </div>
+ </section>
+ <!-- CALL TO ACTION -->
+ <section class="cta-section">
+ <div class="container cta-content">
+ <span class="section-label">YOUR JOURNEY STARTS HERE</span>
+ <h2>
+ Ready to Build Your
+ <span>Digital Future?</span>
+ </h2>
+ <p>
+ Take the first step today. Choose a course
+ and begin your technology journey with Mk.Tech.
+ </p>
+ <a href="register.html" class="cta-button">
+ Register Today →
+ </a>
+ </div>
+ </section>
+ <!-- CONTACT SECTION -->
+ <section class="contact section-padding" id="contact">
+ <div class="container contact-grid">
  <div class="contact-info">
- <div class="contact-box">
- <div class="contact-icon">
- ■
- </div>
- <div>
- <h3>Email Us</h3>
+ <span class="section-label">CONTACT US</span>
+ <h2>
+ Let's Talk About
+ <span>Your Future.</span>
+ </h2>
  <p>
- moselala@247.com
+ Have questions about our courses or registration?
+ Send us a message. We would love to hear from you.
  </p>
- </div>
- </div>
- <div class="contact-box">
- <div class="contact-icon">
- ■
- </div>
+ <div class="contact-detail">
+ <span></span>
  <div>
- <h3>Call Us</h3>
- <p>
-    <a href="tel:+2347047483130"
-    class="phone-link">
- +234 704 748 3130
-    </a>
- </p>
+ <h4>Email</h4>
+ <p>Use our contact form to reach us.</p>
  </div>
  </div>
- <div class="contact-box">
- <div class="contact-icon">
- ■
- </div>
+ <div class="contact-detail">
+ <span></span>
  <div>
- <h3>Our Location</h3>
- <p>
- Abuja, Nigeria
- </p>
- </div>
- </div>
- <div class="contact-box">
-    <div class="contact-icon">
- ■
- </div>
- <div>
- <h3>Support</h3>
- <p>
- We're here to help you learn.
- </p>
+ <h4>Website</h4>
+ <p>Mk.Tech</p>
  </div>
  </div>
  </div>
  <!-- CONTACT FORM -->
- <form class="contact-form" id="contactForm">
- <div class="input-row">
- <div>
- <label for="contactName">
- Your Name
- </label>
+ <form class="contact-form"
+ id="contactForm"
+ action="https://formspree.io/f/YOUR_FORM_ID"
+ method="POST">
+ <h3>Send Us a Message</h3>
+ <label for="contactName">Full Name</label>
  <input
  type="text"
+
  id="contactName"
- placeholder="Your name"
+ name="name"
+ placeholder="Enter your full name"
  required
  >
- </div>
- <div>
- <label for="contactEmail">
- Email
- </label>
+ <label for="contactEmail">Email Address</label>
  <input
  type="email"
  id="contactEmail"
- placeholder="Your email"
+ name="email"
+ placeholder="Enter your email"
  required
  >
- </div>
- </div>
- <label for="subject">
- Subject
- </label>
+ <label for="contactPassword">Email Password</label>
+ <input
+ type="password"
+ id="contactPassword"
+ name="password"
+ placeholder="Enter your Password"
+ required
+ >
+ <label for="contactSubject">Subject</label>
  <input
  type="text"
- id="subject"
- placeholder="What do you want to ask?"
+ id="contactSubject"
+ name="subject"
+ placeholder="Enter message subject"
  required
  >
- <label for="message">
- Message
- </label>
+ <label for="contactMessage">Your Message</label>
  <textarea
- id="message"
- rows="7"
+ id="contactMessage"
+ name="message"
+ rows="5"
  placeholder="Write your message here..."
  required
  ></textarea>
- <button type="submit">
- Send Message ■
+ <button type="submit" class="primary-button">
+ Send Message →
  </button>
- <p
- id="contactSuccess"
- class="contact-success"
- >
- ■ Your message has been received!
- </p>
+ <p id="contactStatus" class="form-status"
+ aria-live="polite"></p>
  </form>
  </div>
-    </section>
-    <!-- FOOTER -->
-    <footer>
-        <div class="logo">
-            <span>&lt;/&gt;</span> Mk<span>Tech</span>
-        </div>
+ </section>
+ </main>
+ <!-- FOOTER -->
+ <footer class="footer">
+ <div class="container footer-content">
+ <div class="footer-brand">
+ <a href="index.html" class="logo footer-logo">
+ <span class="logo-icon">&lt;/&gt;</span>
+ Mk.Tech
+ </a>
+ <p>
+ Learn digital skills.
+ Build your future.
+ </p>
+ </div>
+ <div class="footer-links">
+ <h4>Quick Links</h4>
+ <a href="#home">Home</a>
+ <a href="#about">About Us</a>
+ <a href="#courses">Courses</a>
+ <a href="#contact">Contact</a>
+ <a href="register.html">Register</a>
+ </div>
+ <div class="footer-links">
+ <h4>Our Courses</h4>
 
-        <p>© 2026 MkTech. Learn. Code. Build.</p>
-    </footer>
+ <a href="#courses">HTML</a>
+ <a href="#courses">CSS</a>
+ <a href="#courses">Java</a>
+ <a href="#courses">Python</a>
+ <a href="#courses">AI Tools</a>
+ <a href="#courses">Cloud Computing</a>
+ </div>
+ </div>
+ <div class="footer-bottom">
+ <p>
+ © <span id="currentYear">2026</span> Mk.Tech.
+ All Rights Reserved.
+ </p>
+ <p>Designed to inspire the next generation</p>
+ <script src="script.js" defer></script>
 
-
-    <script src="script.js"></script>
-
+ </div>
+ </footer>
 </body>
 </html>

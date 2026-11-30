@@ -257,19 +257,20 @@ header {
 
     align-items: flex-start;
 
-    gap: 10px;
+    gap: 0px;
 
-    margin: 20px 0;
+    margin: 20px 10px;
 
     color: #9ca8bd;
 
     font-size: 13px;
 
-    line-height: 1.5;
+    line-height: 1.5
 }
 
 .terms input {
     margin-top: 3px;
+    
 }
 
 .terms a {
